@@ -133,7 +133,7 @@
     "hero_image_0": {
       "format": "image",
       "label": "First Featured Image (1000px Width, Any Height)",
-      "default": "http://d38hlclas8yf9g.cloudfront.net/featured-image-placeholder-blue.png",
+      "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 16
@@ -146,7 +146,7 @@
     "hero_image_1": {
       "format": "image",
       "label": "Second Featured Image (1000px Width, Any Height)",
-      "default": "http://d38hlclas8yf9g.cloudfront.net/featured-image-placeholder-blue.png",
+      "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 18
@@ -159,7 +159,7 @@
     "hero_image_2": {
       "format": "image",
       "label": "Third Featured Image (1000px Width, Any Height)",
-      "default": "http://d38hlclas8yf9g.cloudfront.net/featured-image-placeholder-blue.png",
+      "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 20
@@ -400,7 +400,7 @@
     "footer_about_us_text": {
       "type": "text",
       "label": "Footer About Us Text",
-      "default": "<p>Pinna Records, based in San Francisco, California, is a new label that releases music by contemporary composers. We believe, with <a href=\"http://www.kylegann.com\">Kyle Gann</a>, that \"brand-new music can sometimes be joyous, clear, seductive, ingratiating, and/or simple, and still well-worth listening to and exploring.\"</p><p>The <i>pinna</i> is the visible part of the ear. It acts as a funnel, amplifying and directing sound to the auditory canal. Like a fingerprint, it is unique to the individual, and Pinna is a personal affair: our ears, rather than any specific agenda, guide our decisions about what to record and release.</p>"
+      "default": "<p>Pinna Records, based in San Francisco, California, is a new label that releases music by contemporary composers. We believe, with <a href=\"http://www.kylegann.com\">Kyle Gann</a>, that \"brand-new music can sometimes be joyous, clear, seductive, ingratiating, and/or simple, and still well-worth listening to and exploring.\"</p><p>The <i>pinna</i> is the visible part of the ear. It acts as a funnel, amplifying and directing sound to the auditory canal. Like a fingerprint, it is unique to the individual; similarly, our ears, rather than any specific agenda, guide our decisions about what to record and release.</p>"
     },
     "footer_newsletter_text": {
       "type": "text",
@@ -415,7 +415,7 @@
     "contact_us_text": {
       "type": "text",
       "label": "Contact Us Text",
-      "default": "<p><strong>Pinna Records</strong><br/>3288 21st St. #135<br/>San Francisco, CA94110<br/>USA</p><p>We welcome your questions, comments and complaints.</p>"
+      "default": "<p><strong>Pinna Records</strong><br/>3288 21st St. #135<br/>San Francisco, CA 94110<br/>USA</p><p>We welcome your questions, comments and complaints.</p>"
     }
   }
 }
