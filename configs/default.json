@@ -21,6 +21,7 @@
       "format": "image",
       "content_type": true,
       "label": "Favicon Image URL",
+      "default": "https://s9.limitedrun.com/images/1086831/favicon.ico?type=image/vnd.microsoft.icon",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 0
@@ -42,6 +43,7 @@
     "navigation_store_link_icon": {
       "format": "image",
       "label": "Navigation Store Link Icon",
+      "default": "https://s9.limitedrun.com/images/1087430/logo.png",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 3
@@ -98,19 +100,19 @@
     "social_instagram_url_displayed": {
       "format": "boolean",
       "label": "Display Instagram Icon",
-      "default": false,
+      "default": true,
       "position": 12
     },
     "social_instagram_url": {
       "format": "text",
       "label": "Instagram URL",
-      "default": "http://instagram.com/username",
+      "default": "http://instagram.com/pinnarecords",
       "position": 13
     },
     "social_soundcloud_url_displayed": {
       "format": "boolean",
       "label": "Display Soundcloud Icon",
-      "default": true
+      "default": false
     },
     "social_soundcloud_url": {
       "format": "text",
@@ -133,7 +135,7 @@
     "hero_image_0": {
       "format": "image",
       "label": "First Featured Image (1000px Width, Any Height)",
-      "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
+      "default": "https://s9.limitedrun.com/images/1557413/sad-songs.png",
       "help": "Enter an image URL or choose an image file to upload.",
       "placeholder": "http://",
       "position": 16
@@ -141,6 +143,7 @@
     "hero_link_0": {
       "format": "text",
       "label": "First Featured Image URL",
+      "default": "/products/713424",
       "position": 17
     },
     "hero_image_1": {
@@ -400,7 +403,7 @@
     "footer_about_us_text": {
       "type": "text",
       "label": "Footer About Us Text",
-      "default": "<p>Pinna Records, based in San Francisco, California, is a new label that releases music by contemporary composers. We believe, with <a href=\"http://www.kylegann.com\">Kyle Gann</a>, that \"brand-new music can sometimes be joyous, clear, seductive, ingratiating, and/or simple, and still well-worth listening to and exploring.\"</p><p>The <i>pinna</i> is the visible part of the ear. It acts as a funnel, amplifying and directing sound to the auditory canal. Like a fingerprint, it is unique to the individual; similarly, our ears, rather than any specific agenda, guide our decisions about what to record and release.</p>"
+      "default": "<p>Pinna Records, founded in 2013 by producer Roger Rohrbach in San Francisco, California, releases new music by contemporary composers. We believe, with <a href=\"https://kylegann.com\" target=\"_blank\">Kyle Gann</a>, that &quot;brand-new music can sometimes be joyous, clear, seductive, ingratiating, and/or simple, and still well-worth listening to and exploring.&quot;</p><p>The <i>pinna</i> is the visible part of the ear. It acts as a funnel, amplifying and directing sound to the auditory canal. Like a fingerprint, it is unique to the individual; similarly, our ears, rather than any specific agenda, guide our decisions about what to record and release.</p>"
     },
     "footer_newsletter_text": {
       "type": "text",
@@ -410,12 +413,12 @@
     "footer_copyright_text": {
       "type": "text",
       "label": "Footer Copyright Text",
-      "default": "Pinna Records. All Rights Reserved. Design by <a href=\"http://www.yannnovak.com/\">Yann Novak Design</a>. Built with <a href=\"http://limitedrun.com/?ref=store\">Limited Run</a>."
+      "default": "Pinna Records. All Rights Reserved. Design by <a href=\"https://www.3n.design\" target=\"_blank\">3n</a>. Built with <a href=\"http://limitedrun.com/?ref=store\" target=\"_blank\">Limited Run</a>."
     },
     "contact_us_text": {
       "type": "text",
       "label": "Contact Us Text",
-      "default": "<p><strong>Pinna Records</strong><br/>3288 21st St. #135<br/>San Francisco, CA 94110<br/>USA</p><p>We welcome your questions, comments and complaints.</p>"
+      "default": "<p><strong>Pinna Records</strong><br/>3288 21st St. #135<br/>San Francisco, CA 94110<br/>USA</p><p>We welcome your questions and comments.</p>"
     }
   }
 }
