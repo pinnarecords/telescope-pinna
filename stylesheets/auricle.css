@@ -12,7 +12,7 @@
   --auricle-bar-bg: #f5f7f8;
   --auricle-border: #d8dcde;
   --auricle-hover: rgba(0, 0, 0, 0.04);
-  --auricle-current: rgba(43, 166, 203, 0.1);
+  --auricle-current: #fff;
   --auricle-track-bg: #d8dcde;        /* empty part of the progress bar */
   --auricle-buffered: #b9c0c4;
   --auricle-radius: 3px;
@@ -253,7 +253,6 @@
 
 .auricle-track-info { flex: 1 1 auto; min-width: 0; }
 .auricle-track-title { font-size: 0.875rem; }
-.auricle .is-current .auricle-track-title { font-weight: 500; }
 .auricle-track-artist { font-size: 0.75rem; color: var(--auricle-muted); margin-top: 0.125rem; }
 
 .auricle-track-duration {
