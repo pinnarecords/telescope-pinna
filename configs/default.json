@@ -3,7 +3,7 @@
   "description": "<p>A perfect responsive theme for customizing.</p><ul class=\"features\"><li>Responsive Design</li><li>Background Image Upload</li><li>Custom Color Pickers</li><li>Google Analytics</li><li>Social Links</li><li>Tweet &amp; Like Buttons</li><li>Related Products</li><li>All Site Modules</li></ul>",
   "author": {
     "name": "Limited Run",
-    "website": "http://limitedrun.com"
+    "website": "https://limitedrun.com"
   },
   "sort": 12,
   "images": [
@@ -23,7 +23,7 @@
       "label": "Favicon Image URL",
       "default": "https://s9.limitedrun.com/images/1086831/favicon.ico?type=image/vnd.microsoft.icon",
       "help": "Enter an image URL or choose an image file to upload.",
-      "placeholder": "http://",
+      "placeholder": "https://",
       "position": 0
     },
 
@@ -45,7 +45,7 @@
       "label": "Navigation Store Link Icon",
       "default": "https://s9.limitedrun.com/images/1087430/logo.png",
       "help": "Enter an image URL or choose an image file to upload.",
-      "placeholder": "http://",
+      "placeholder": "https://",
       "position": 3
     },
 
@@ -82,7 +82,7 @@
     "social_tumblr_url": {
       "format": "text",
       "label": "Tumblr URL",
-      "default": "http://username.tumblr.com",
+      "default": "https://username.tumblr.com",
       "position": 9
     },
     "social_youtube_url_displayed": {
@@ -94,7 +94,7 @@
     "social_youtube_url": {
       "format": "text",
       "label": "YouTube URL",
-      "default": "http://www.youtube.com/channel/UCdhZtub2UL-happ04TdvQxQ",
+      "default": "https://www.youtube.com/channel/UCdhZtub2UL-happ04TdvQxQ",
       "position": 11
     },
     "social_instagram_url_displayed": {
@@ -106,7 +106,7 @@
     "social_instagram_url": {
       "format": "text",
       "label": "Instagram URL",
-      "default": "http://instagram.com/pinnarecords",
+      "default": "https://instagram.com/pinnarecords",
       "position": 13
     },
     "social_soundcloud_url_displayed": {
@@ -137,7 +137,7 @@
       "label": "First Featured Image (1000px Width, Any Height)",
       "default": "https://s9.limitedrun.com/images/1557413/sad-songs.png",
       "help": "Enter an image URL or choose an image file to upload.",
-      "placeholder": "http://",
+      "placeholder": "https://",
       "position": 16
     },
     "hero_link_0": {
@@ -151,7 +151,7 @@
       "label": "Second Featured Image (1000px Width, Any Height)",
       "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
       "help": "Enter an image URL or choose an image file to upload.",
-      "placeholder": "http://",
+      "placeholder": "https://",
       "position": 18
     },
     "hero_link_1": {
@@ -164,7 +164,7 @@
       "label": "Third Featured Image (1000px Width, Any Height)",
       "default": "https://s6.limitedrun.com/featured-image-placeholder-blue.png",
       "help": "Enter an image URL or choose an image file to upload.",
-      "placeholder": "http://",
+      "placeholder": "https://",
       "position": 20
     },
     "hero_link_2": {
@@ -304,8 +304,8 @@
     },
     "content_background_image_url": {
       "format": "image",
-      "label": "Content Background Image URL (<a href=\"http://help.limitedrun.com/articles/187-background-image-sizing\" target=\"_blank\">What size should I upload?</a>)",
-      "placeholder": "http://",
+      "label": "Content Background Image URL (<a href=\"https://help.limitedrun.com/articles/187-background-image-sizing\" target=\"_blank\">What size should I upload?</a>)",
+      "placeholder": "https://",
       "position": 41
     },
     "content_background_image_repeat": {
@@ -413,7 +413,7 @@
     "footer_copyright_text": {
       "type": "text",
       "label": "Footer Copyright Text",
-      "default": "Pinna Records. All Rights Reserved. Design by <a href=\"https://www.3n.design\" target=\"_blank\">3n</a>. Built with <a href=\"http://limitedrun.com/?ref=store\" target=\"_blank\">Limited Run</a>."
+      "default": "Pinna Records. All Rights Reserved. Design by <a href=\"https://www.3n.design\" target=\"_blank\">3n</a>. Built with <a href=\"https://limitedrun.com/?ref=store\" target=\"_blank\">Limited Run</a>."
     },
     "contact_us_text": {
       "type": "text",
