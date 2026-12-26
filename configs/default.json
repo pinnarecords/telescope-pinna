@@ -261,13 +261,13 @@
 
     "button_color": {
       "format": "color",
-      "default": "#2ba6cb",
+      "default": "#6c7a89",
       "label": "Button Color",
       "position": 34
     },
     "button_border_color": {
       "format": "color",
-      "default": "#2795b6",
+      "default": "#6c7a89",
       "label": "Button Border Color",
       "position": 35
     },
