@@ -22,6 +22,9 @@
   };
 
   var SEEK_STEP = 5; // seconds, for arrow keys on the progress bar
+  // Scrolling of titles too long for the bar:
+  var MARQUEE_SPEED = 55; // pixels per second
+  var MARQUEE_PAUSE = 1;  // seconds to hold still at the start of each pass
 
   function el(tag, className, attrs) {
     var node = document.createElement(tag);
@@ -98,6 +101,14 @@
     this.nowArtWrap = el('div', 'auricle-now-art-wrap');
     var meta = el('div', 'auricle-now-meta');
     this.nowTitle = el('div', 'auricle-now-title');
+    // The second copy of the title is shown only while scrolling, so that the
+    // marquee can loop without a visible jump.
+    this.nowTitleText = el('span', 'auricle-marquee-text');
+    this.nowTitleCopy = el('span', 'auricle-marquee-copy', { 'aria-hidden': 'true' });
+    this.marquee = el('span', 'auricle-marquee');
+    this.marquee.appendChild(this.nowTitleText);
+    this.marquee.appendChild(this.nowTitleCopy);
+    this.nowTitle.appendChild(this.marquee);
     this.nowArtist = el('div', 'auricle-now-artist');
     meta.appendChild(this.nowTitle);
     meta.appendChild(this.nowArtist);
@@ -184,6 +195,14 @@
     this.prevBtn.addEventListener('click', function () { self.step(-1); });
     this.nextBtn.addEventListener('click', function () { self.step(1); });
     this.bindSlider();
+
+    // Whether the title fits can change with the bar's width or a late web font.
+    var update = function () { self.updateMarquee(); };
+    if (typeof ResizeObserver === 'function') new ResizeObserver(update).observe(this.nowTitle);
+    else window.addEventListener('resize', update);
+    if (document.fonts && document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', update);
+    }
   };
 
   Player.prototype.bindAudio = function () {
@@ -327,7 +346,7 @@
     var playing = this.isPlaying();
     var last = this.tracks.length - 1;
 
-    this.nowTitle.textContent = track.title;
+    this.setTitle(track.title);
     this.nowArtist.textContent = track.artist;
     if (this.nowArtWrap.getAttribute('data-src') !== track.art) {
       this.nowArtWrap.innerHTML = '';
@@ -353,6 +372,30 @@
     });
 
     this.updateMediaSession(playing);
+  };
+
+  // Does nothing if the title is unchanged, so play/pause won't restart the marquee.
+  Player.prototype.setTitle = function (title) {
+    if (this.nowTitleText.textContent === title) return;
+    this.nowTitle.classList.remove('is-scrolling');
+    this.nowTitleText.textContent = title;
+    this.nowTitleCopy.textContent = title;
+    this.updateMarquee(); // measuring forces a reflow, so the animation starts afresh
+  };
+
+  // Scroll the now-playing title only if it's too long to fit.
+  Player.prototype.updateMarquee = function () {
+    var width = this.nowTitleText.getBoundingClientRect().width;
+    var overflows = width > this.nowTitle.getBoundingClientRect().width + 0.5;
+    if (overflows) {
+      var gap = parseFloat(getComputedStyle(this.nowTitleCopy).paddingLeft) || 0;
+      var duration = MARQUEE_PAUSE + (width + gap) / MARQUEE_SPEED;
+      var hold = (MARQUEE_PAUSE / duration * 100).toFixed(3) + '%';
+      this.marquee.style.animationDuration = duration.toFixed(3) + 's';
+      // Browsers without linear() ignore this, and scroll without pausing.
+      this.marquee.style.animationTimingFunction = 'linear(0 0%, 0 ' + hold + ', 1 100%)';
+    }
+    this.nowTitle.classList.toggle('is-scrolling', overflows);
   };
 
   Player.prototype.updateProgress = function () {

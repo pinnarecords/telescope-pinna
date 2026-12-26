@@ -90,6 +90,26 @@
 .auricle-now-title { font-weight: 500; font-size: 0.95rem; }
 .auricle-now-artist { color: var(--auricle-muted); font-size: 0.8rem; margin-top: 0.125rem; }
 
+/* Titles too long for the bar scroll in a loop, pausing at the start of each
+   pass and on hover. With reduced motion they're truncated instead.
+   The script sets the duration and pause (see MARQUEE_* in auricle.js). */
+.auricle-marquee-copy { display: none; padding-left: 3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .auricle-now-title.is-scrolling { text-overflow: clip; }
+  .is-scrolling .auricle-marquee {
+    display: inline-block;
+    vertical-align: top;
+    animation: auricle-marquee 10s linear infinite;
+  }
+  .is-scrolling .auricle-marquee-copy { display: inline; }
+  .auricle-now-title.is-scrolling:hover .auricle-marquee { animation-play-state: paused; }
+}
+@keyframes auricle-marquee {
+  0% { transform: translateX(0); }
+  /* One title plus the gap: half the total width, plus half the 3rem gap. */
+  100% { transform: translateX(calc(-50% - 1.5rem)); }
+}
+
 .auricle-controls {
   display: flex;
   align-items: center;
