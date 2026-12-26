@@ -937,14 +937,11 @@ article.news {
 }
 
 /* Auricle audio player: theme colours from the admin settings.
-   Player styles are in auricle.css, which is loaded before this file. */
+   Player styles are in auricle.css, which relies on these being set. */
 .auricle {
   --auricle-accent: {{ config['button_color'] }};
   --auricle-accent-text: {{ config['button_font_color'] }};
   --auricle-text: {{ config['content_inner_font_color'] }};
   --auricle-muted: {{ config['link_color'] }};
   --auricle-bar-bg: {{ config['content_inner_background_color'] }};
-  --auricle-border: #c0c2c2;
-  font-family: 'Gotham SSm A', 'Gotham SSm B';
-  font-weight: 300;
 }

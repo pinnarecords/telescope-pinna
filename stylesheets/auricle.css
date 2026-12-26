@@ -1,16 +1,17 @@
 /*!
  * Auricle: styles.
- * Override the custom properties on .auricle to theme the player
- * (see README.md for the Telescope-Pinna integration).
+ *
+ * These colours come from the theme settings and have no defaults here;
+ * they must be set on .auricle, as default.css does:
+ *   --auricle-accent       play button, progress fill, current-track marker
+ *   --auricle-accent-text  icon colour on the accent
+ *   --auricle-text         titles, controls
+ *   --auricle-muted        artist names, times
+ *   --auricle-bar-bg       now-playing bar background
  */
 .auricle {
-  --auricle-accent: #2ba6cb;          /* play button, progress fill, current-track marker */
-  --auricle-accent-text: #fff;        /* icon colour on the accent */
-  --auricle-text: #222;
-  --auricle-muted: #6c7a89;           /* artist names, times */
   --auricle-bg: #fff;
-  --auricle-bar-bg: #f5f7f8;
-  --auricle-border: #d8dcde;
+  --auricle-border: #c0c2c2;
   --auricle-hover: rgba(0, 0, 0, 0.04);
   --auricle-current: #fff;
   --auricle-track-bg: #d8dcde;        /* empty part of the progress bar */
@@ -25,6 +26,8 @@
   border: 1px solid var(--auricle-border);
   border-radius: var(--auricle-radius);
   font: inherit;
+  font-family: 'Gotham SSm A', 'Gotham SSm B';
+  font-weight: 300;
   line-height: 1.3;
   overflow: hidden;
   /* Long titles must not widen a flex/grid parent; they truncate instead. */
