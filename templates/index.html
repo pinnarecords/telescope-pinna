@@ -145,11 +145,12 @@
 
       <h4>{{ config['home-page-soundcloud-title'] }}</h4>
       <hr/>
-      <!-- Auricle player: one <audio> per track, in play order. -->
+      <!-- Auricle player: one <audio> per track, in play order. data-composer is optional. -->
       <div class="auricle" aria-label="Pinna Records player">
         <audio controls preload="metadata"
                src="https://assets.pinnarecords.com/audio/artist-song-title.mp3"
                data-title="Song Title"
+               data-composer="Composer Name"
                data-artist="Artist Name"
                data-art="https://assets.pinnarecords.com/images/album-cover.jpg"></audio>
         <audio controls preload="metadata"

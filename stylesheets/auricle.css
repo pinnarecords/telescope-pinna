@@ -5,7 +5,7 @@
  * they must be set on .auricle, as default.css does:
  *   --auricle-accent       play button, progress fill, current-track marker
  *   --auricle-accent-text  icon colour on the accent
- *   --auricle-text         titles, controls
+ *   --auricle-text         titles, composer names, controls
  *   --auricle-muted        artist names, times
  *   --auricle-bar-bg       now-playing bar background
  */
@@ -78,8 +78,10 @@
 .auricle-now-meta { min-width: 0; }
 
 .auricle-now-title,
+.auricle-now-composer,
 .auricle-now-artist,
 .auricle-track-title,
+.auricle-track-composer,
 .auricle-track-artist {
   display: block;
   white-space: nowrap;
@@ -88,7 +90,11 @@
 }
 
 .auricle-now-title { font-weight: 500; font-size: 0.95rem; }
-.auricle-now-artist { color: var(--auricle-muted); font-size: 0.8rem; margin-top: 0.125rem; }
+.auricle-now-composer,
+.auricle-now-artist { font-size: 0.8rem; margin-top: 0.125rem; }
+.auricle-now-artist { color: var(--auricle-muted); }
+.auricle-now-composer:empty,
+.auricle-track-composer:empty { display: none; }
 
 /* Titles too long for the bar scroll in a loop, pausing at the start of each
    pass and on hover. With reduced motion they're truncated instead.
@@ -276,7 +282,9 @@
 
 .auricle-track-info { flex: 1 1 auto; min-width: 0; }
 .auricle-track-title { font-size: 0.875rem; }
-.auricle-track-artist { font-size: 0.75rem; color: var(--auricle-muted); margin-top: 0.125rem; }
+.auricle-track-composer,
+.auricle-track-artist { font-size: 0.75rem; margin-top: 0.125rem; }
+.auricle-track-artist { color: var(--auricle-muted); }
 
 .auricle-track-duration {
   flex: none;

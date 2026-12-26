@@ -4,9 +4,12 @@
  * Markup:
  *   <div class="auricle">
  *     <audio src="track.mp3" controls preload="metadata"
- *            data-title="Title" data-artist="Artist" data-art="cover.jpg"></audio>
+ *            data-title="Title" data-composer="Composer" data-artist="Artist"
+ *            data-art="cover.jpg"></audio>
  *     ...
  *   </div>
+ *
+ * data-composer is optional; if present, it's shown between title and artist.
  *
  * Without JavaScript the <audio> elements fall back to native controls.
  * No dependencies. Every .auricle on the page is set up on DOMContentLoaded.
@@ -78,6 +81,7 @@
       this.tracks.push({
         audio: audio,
         title: audio.getAttribute('data-title') || 'Untitled',
+        composer: audio.getAttribute('data-composer') || '',
         artist: audio.getAttribute('data-artist') || '',
         art: audio.getAttribute('data-art') || ''
       });
@@ -109,8 +113,10 @@
     this.marquee.appendChild(this.nowTitleText);
     this.marquee.appendChild(this.nowTitleCopy);
     this.nowTitle.appendChild(this.marquee);
+    this.nowComposer = el('div', 'auricle-now-composer');
     this.nowArtist = el('div', 'auricle-now-artist');
     meta.appendChild(this.nowTitle);
+    meta.appendChild(this.nowComposer);
     meta.appendChild(this.nowArtist);
     now.appendChild(this.nowArtWrap);
     now.appendChild(meta);
@@ -165,14 +171,17 @@
       var info = el('span', 'auricle-track-info');
       var t = el('span', 'auricle-track-title');
       t.textContent = track.title;
+      var c = el('span', 'auricle-track-composer');
+      c.textContent = track.composer;
       var a = el('span', 'auricle-track-artist');
       a.textContent = track.artist;
       info.appendChild(t);
+      info.appendChild(c);
       info.appendChild(a);
       btn.appendChild(info);
       var d = el('span', 'auricle-track-duration');
       btn.appendChild(d);
-      btn.setAttribute('aria-label', track.title + (track.artist ? ', ' + track.artist : ''));
+      btn.setAttribute('aria-label', track.composer ? self.describe(track) : track.title + (track.artist ? ', ' + track.artist : ''));
       btn.addEventListener('click', function () { self.onTrackClick(i); });
       li.appendChild(btn);
       self.list.appendChild(li);
@@ -315,6 +324,9 @@
   };
 
   Player.prototype.describe = function (track) {
+    if (track.composer) {
+      return track.title + ', by ' + track.composer + (track.artist ? ', performed by ' + track.artist : '');
+    }
     return track.title + (track.artist ? ' by ' + track.artist : '');
   };
 
@@ -347,6 +359,7 @@
     var last = this.tracks.length - 1;
 
     this.setTitle(track.title);
+    this.nowComposer.textContent = track.composer;
     this.nowArtist.textContent = track.artist;
     if (this.nowArtWrap.getAttribute('data-src') !== track.art) {
       this.nowArtWrap.innerHTML = '';
@@ -431,7 +444,8 @@
     try {
       if (typeof MediaMetadata === 'function') {
         ms.metadata = new MediaMetadata({
-          title: track.title,
+          // There's no composer field, so prefix the title, as is usual for classical music.
+          title: (track.composer ? track.composer + ': ' : '') + track.title,
           artist: track.artist,
           artwork: track.art ? [{ src: new URL(track.art, document.baseURI).href }] : []
         });
